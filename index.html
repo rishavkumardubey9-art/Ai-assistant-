@@ -1,0 +1,64 @@
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:Poppins,sans-serif;background:linear-gradient(135deg,#ff6a00,#ee0979,#667eea);background-size:300% 300%;animation:bg 8s infinite;color:white;text-align:center;padding:20px;overflow-x:hidden}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+h1{font-size:30px;text-shadow:2px 2px 5px black}
+#chat{background:white;color:black;border-radius:20px;padding:15px;height:320px;overflow:auto;text-align:left;margin:15px auto;max-width:520px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+input{padding:13px;width:62%;border-radius:25px;border:none;font-family:Poppins}
+button{padding:13px 20px;border-radius:25px;border:none;background:#ffcc00;font-weight:bold}
+.animal{position:fixed;font-size:32px;animation:udna 13s linear infinite;z-index:1}
+@keyframes udna{0%{left:-60px;top:70px}50%{top:15px}100%{left:110%;top:90px}}
+.walk{position:fixed;bottom:5px;font-size:34px;animation:chalna 18s linear infinite}
+@keyframes chalna{0%{left:-60px}100%{left:110%}}
+</style>
+
+<div class="animal">🐦</div>
+<div class="animal" style="animation-delay:3s">🦋</div>
+<div class="animal" style="animation-delay:6s">🕊️</div>
+<div class="animal" style="animation-delay:9s">🦜</div>
+<div class="walk">🐶 🐱 🐰</div>
+
+<h1>🤖 I am AI Assistant of Rishabh</h1>
+<p>How can I help you? Kuch bhi pucho!</p>
+<div id="chat"></div>
+<input id="box" placeholder="hello, 7+7, song, Rishabh kon hai...">
+<button onclick="jawab()">Send</button>
+
+<script>
+let chat=document.getElementById("chat");
+function bolo(t){chat.innerHTML+="<p><b>🤖 Assistant:</b> "+t+"</p>";chat.scrollTop=chat.scrollHeight;}
+bolo("Hello! I am AI Assistant of Rishabh. How can I help you?");
+
+async function jawab(){
+ let box=document.getElementById("box");
+ let q=box.value.trim(); if(!q)return;
+ let c=q.toLowerCase();
+ chat.innerHTML+="<p><b>🧑 Tum:</b> "+q+"</p>"; box.value="";
+
+ if(c=="hi"||c.includes("hello")) bolo("Hello bhai! Bolo kya help karu? 😊");
+ else if(c.includes("rishabh")) bolo("Rishabh mera creator hai 😎 Unhone hi mujhe banaya hai. Rishabh bohot smart hai aur coding seekh raha hai!");
+ else if(c.includes("kisne banaya")||c.includes("creator")||c.includes("who made")) bolo("Mujhe mere creator Rishabh ne banaya hai 😎");
+ else if(c.includes("tum kon")||c.includes("tumhara naam")||c.includes("your name")) bolo("Main hu AI Assistant of Rishabh 🤖");
+ else if(c.includes("kaise ho")) bolo("Main ekdum badhiya hu bhai, tum kaise ho?");
+ else if(c.includes("song")||c.includes("gana")||c.includes("music")){bolo("Tere liye gana khol raha hu 🎵");window.open("https://www.youtube.com/results?search_query=latest+hindi+song");}
+ else if(c.includes("time")) bolo("Abhi time hai: "+new Date().toLocaleTimeString());
+ else if(c.includes("date")||c.includes("tarikh")||c.includes("din")) bolo("Aaj hai: "+new Date().toLocaleDateString("hi-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
+ else if(c.includes("joke")) bolo("Teacher: Pappu, batao murgi anda kyu deti hai? Pappu: Kyunki use pata hai, omelette banana aasan hai 😂");
+ else if(c.includes("kahani")||c.includes("story")) bolo("Ek chhota khargosh roz practice karta tha, ek din wo sabse tez ban gaya. Matlab: roz mehnat karne wala hi jeet-ta hai 🐰");
+ else if(c.includes("padhai")||c.includes("motivate")||c.includes("thak")) bolo("Haar mat maan bhai 💪 Rishabh ne bhi mehnat karke mujhe banaya hai, tu bhi kar sakta hai!");
+ else if(c.includes("youtube")){bolo("YouTube khol raha hu");window.open("https://youtube.com");}
+ else if(c.includes("google")){bolo("Google khol raha hu");window.open("https://google.com");}
+ else if(c.includes("thank")) bolo("Welcome bhai 😊 Aur kuch puchna hai?");
+ else if(c.includes("bye")) bolo("Bye bhai, phir milenge 👋");
+ else if(/^[0-9+\-*/(). %]+$/.test(c)) bolo("Math ka jawab hai: <b>"+eval(c)+"</b> ✅");
+ else{
+   bolo("Soch raha hu... 🤔");
+   try{
+     let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(q));
+     let d=await r.json();
+     bolo(d.extract||"Ye wala mujhe abhi nahi aata bhai, dusra sawal pucho");
+   }catch(e){bolo("Ye wala mujhe abhi nahi aata bhai");}
+ }
+}
+document.getElementById("box").addEventListener("keydown",e=>{if(e.key=="Enter")jawab();});
+</script>
