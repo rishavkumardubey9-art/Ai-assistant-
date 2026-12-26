@@ -81,6 +81,7 @@ return '🤔 Ye jawab abhi nahi aata, ye <b>new update</b> me aayega!<br>Try kar
 }
 function send(){var v=inp.value.trim();if(!v)return;add(v,'me');inp.value='';setTimeout(function(){add(answer(v),'bot');},300);}
 function quick(v){inp.value=v;send();}
+send=async function(){var i=document.getElementById('inp'),v=i.value.trim();if(!v)return;add(v,'me');i.value='';add('Soch raha hu... 🤔','bot');try{var r=await fetch('https://rishabhai.rishavkumardubey9.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v})});var d=await r.json();document.getElementById('chat').lastChild.innerHTML=d.reply.replace(/\n/g,'<br>')}catch(e){document.getElementById('chat').lastChild.innerHTML=answer(v)}};
 document.getElementById('sendBtn').onclick=send;
 inp.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
 add('👋 Hiee! Main <b>Rishabh AI Assistant</b> hu 🏔️<br>Joke, song, maths kuch bhi pucho!','bot');
