@@ -58,7 +58,7 @@ function add(t,c){var d=document.createElement('div');d.className='msg '+c;d.inn
 function has(s,a){for(var i=0;i<a.length;i++){if(s.indexOf(a[i])>-1)return true;}return false;}
 function answer(raw){
 var s=' '+raw.toLowerCase()+' ';
-if(has(s,['pagal','bewakoof','gadha','ullu','nalayak','badtameez','bakwas','faltu','ghatiya','kamina','harami','kutta','suar','mar ja','bhag ja']))
+if(has(s,['pagal','bewakoof','gadha','ullu','nalayak','madharchod','betichod','bhaduachod','lesbo','grr','lrr','bor','laude','boob','jhht','gand','chutiya','badtameez','bakwas','faltu','ghatiya','kamina','harami','kutta','suar','mar ja','bhag ja']))
 return '😠 <b>Ye apne paas hi rakho!</b><br>Rishabh ke Assistant se tameez se baat karo 😊';
 var m=raw.replace(/x/gi,'*').trim();
 if(/^[0-9+\-*/(). ]+$/.test(m)&&/[+\-*/]/.test(m)){try{return '🧮 Jawab hai: <b>'+eval(m)+'</b>';}catch(e){}}
