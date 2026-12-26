@@ -1,64 +1,105 @@
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rishabh AI Assistant</title>
 <style>
-body{font-family:Poppins,sans-serif;background:linear-gradient(135deg,#ff6a00,#ee0979,#667eea);background-size:300% 300%;animation:bg 8s infinite;color:white;text-align:center;padding:20px;overflow-x:hidden}
-@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-h1{font-size:30px;text-shadow:2px 2px 5px black}
-#chat{background:white;color:black;border-radius:20px;padding:15px;height:320px;overflow:auto;text-align:left;margin:15px auto;max-width:520px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-input{padding:13px;width:62%;border-radius:25px;border:none;font-family:Poppins}
-button{padding:13px 20px;border-radius:25px;border:none;background:#ffcc00;font-weight:bold}
-.animal{position:fixed;font-size:32px;animation:udna 13s linear infinite;z-index:1}
-@keyframes udna{0%{left:-60px;top:70px}50%{top:15px}100%{left:110%;top:90px}}
-.walk{position:fixed;bottom:5px;font-size:34px;animation:chalna 18s linear infinite}
-@keyframes chalna{0%{left:-60px}100%{left:110%}}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:linear-gradient(#87ceeb,#e0f6ff 55%,#b7e4a8)}
+.sun{position:fixed;top:25px;right:25px;width:70px;height:70px;background:#ffd93d;border-radius:50%;box-shadow:0 0 40px #ffd93d;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.cloud{position:fixed;font-size:55px;animation:move 25s linear infinite;z-index:1}
+@keyframes move{from{left:-100px}to{left:110%}}
+.mountain{position:fixed;bottom:0;left:0;width:100%;height:280px;z-index:0}
+.bird{position:fixed;font-size:28px;animation:fly 12s linear infinite;z-index:2}
+@keyframes fly{from{left:-50px;top:90px}to{left:110%;top:40px}}
+.box{position:relative;z-index:3;max-width:520px;margin:25px auto;background:rgba(255,255,255,.92);border-radius:25px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:center}
+h1{margin:5px;color:#1565c0}.animals{font-size:32px;animation:bounce 1s infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+#chat{height:330px;overflow:auto;text-align:left;padding:10px;background:#f1f8ff;border-radius:15px}
+.msg{margin:8px 0;padding:10px 13px;border-radius:15px;max-width:85%;line-height:1.4}
+.me{background:#1976d2;color:white;margin-left:auto}.bot{background:white;border:1px solid #ddd}
+.row{display:flex;gap:8px;margin-top:12px}
+input{flex:1;padding:14px;border-radius:25px;border:2px solid #90caf9;font-size:16px}
+button{padding:0 20px;border:0;border-radius:25px;background:#ff9800;color:white;font-weight:bold;font-size:16px}
+.chips button{padding:8px 12px;margin:4px;background:#4caf50;font-size:14px}
 </style>
-
-<div class="animal">🐦</div>
-<div class="animal" style="animation-delay:3s">🦋</div>
-<div class="animal" style="animation-delay:6s">🕊️</div>
-<div class="animal" style="animation-delay:9s">🦜</div>
-<div class="walk">🐶 🐱 🐰</div>
-
-<h1>🤖 I am AI Assistant of Rishabh</h1>
-<p>How can I help you? Kuch bhi pucho!</p>
+</head>
+<body>
+<div class="sun"></div>
+<div class="cloud" style="top:40px">☁️</div>
+<div class="cloud" style="top:110px;animation-delay:-12s">☁️</div>
+<div class="bird">🦜</div><div class="bird" style="animation-delay:-6s">🦅</div>
+<svg class="mountain" viewBox="0 0 1000 300" preserveAspectRatio="none">
+<polygon points="0,300 220,60 430,300" fill="#5d8aa8"/>
+<polygon points="260,300 520,20 780,300" fill="#3f6f8f"/>
+<polygon points="600,300 820,80 1000,300" fill="#6fa287"/>
+<polygon points="470,75 520,20 570,75 540,60 520,80 500,60" fill="white"/>
+</svg>
+<div class="box">
+<div class="animals">🦁 🐘 🦜 🐰 🦋</div>
+<h1>Rishabh AI Assistant</h1>
+<p>Mountain Edition 🏔️ | Kuch bhi pucho!</p>
 <div id="chat"></div>
-<input id="box" placeholder="hello, 7+7, song, Rishabh kon hai...">
-<button onclick="jawab()">Send</button>
-
+<div class="chips">
+<button onclick="quick('joke sunao')">😂 Joke</button>
+<button onclick="quick('song sunao')">🎵 Song</button>
+<button onclick="quick('25*4')">🧮 Maths</button>
+<button onclick="quick('Rishabh kon hai')">👑 Rishabh</button>
+</div>
+<div class="row">
+<input id="inp" placeholder="Hiee, joke, 50+50, song..." onkeydown="if(event.key=='Enter')send()">
+<button onclick="send()">Bhejo</button>
+</div>
+</div>
 <script>
-let chat=document.getElementById("chat");
-function bolo(t){chat.innerHTML+="<p><b>🤖 Assistant:</b> "+t+"</p>";chat.scrollTop=chat.scrollHeight;}
-bolo("Hello! I am AI Assistant of Rishabh. How can I help you?");
-
-async function jawab(){
- let box=document.getElementById("box");
- let q=box.value.trim(); if(!q)return;
- let c=q.toLowerCase();
- chat.innerHTML+="<p><b>🧑 Tum:</b> "+q+"</p>"; box.value="";
-
- if(c=="hi"||c.includes("hello")) bolo("Hello bhai! Bolo kya help karu? 😊");
- else if(c.includes("rishabh")) bolo("Rishabh mera creator hai 😎 Unhone hi mujhe banaya hai. Rishabh bohot smart hai aur coding seekh raha hai!");
- else if(c.includes("kisne banaya")||c.includes("creator")||c.includes("who made")) bolo("Mujhe mere creator Rishabh ne banaya hai 😎");
- else if(c.includes("tum kon")||c.includes("tumhara naam")||c.includes("your name")) bolo("Main hu AI Assistant of Rishabh 🤖");
- else if(c.includes("kaise ho")) bolo("Main ekdum badhiya hu bhai, tum kaise ho?");
- else if(c.includes("song")||c.includes("gana")||c.includes("music")){bolo("Tere liye gana khol raha hu 🎵");window.open("https://www.youtube.com/results?search_query=latest+hindi+song");}
- else if(c.includes("time")) bolo("Abhi time hai: "+new Date().toLocaleTimeString());
- else if(c.includes("date")||c.includes("tarikh")||c.includes("din")) bolo("Aaj hai: "+new Date().toLocaleDateString("hi-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
- else if(c.includes("joke")) bolo("Teacher: Pappu, batao murgi anda kyu deti hai? Pappu: Kyunki use pata hai, omelette banana aasan hai 😂");
- else if(c.includes("kahani")||c.includes("story")) bolo("Ek chhota khargosh roz practice karta tha, ek din wo sabse tez ban gaya. Matlab: roz mehnat karne wala hi jeet-ta hai 🐰");
- else if(c.includes("padhai")||c.includes("motivate")||c.includes("thak")) bolo("Haar mat maan bhai 💪 Rishabh ne bhi mehnat karke mujhe banaya hai, tu bhi kar sakta hai!");
- else if(c.includes("youtube")){bolo("YouTube khol raha hu");window.open("https://youtube.com");}
- else if(c.includes("google")){bolo("Google khol raha hu");window.open("https://google.com");}
- else if(c.includes("thank")) bolo("Welcome bhai 😊 Aur kuch puchna hai?");
- else if(c.includes("bye")) bolo("Bye bhai, phir milenge 👋");
- else if(/^[0-9+\-*/(). %]+$/.test(c)) bolo("Math ka jawab hai: <b>"+eval(c)+"</b> ✅");
- else{
-   bolo("Soch raha hu... 🤔");
-   try{
-     let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(q));
-     let d=await r.json();
-     bolo(d.extract||"Ye wala mujhe abhi nahi aata bhai, dusra sawal pucho");
-   }catch(e){bolo("Ye wala mujhe abhi nahi aata bhai");}
- }
+let jokes=["Teacher: Homework kyu nahi kiya? Pappu: Sir, light chali gayi thi, isliye motor nahi chali, pani nahi aaya, nahaya nahi, machis nahi mili, mombatti nahi jali! 😂",
+"Doctor: Tumhe araam ki sakht zarurat hai, ye neend ki goli apni biwi ko khila dena. 😂",
+"Pappu: Mummy, aaj teacher ne mujhe class me khada kar diya. Mummy: Kyu? Pappu: Baithne ki jagah hi nahi thi! 😂",
+"Ek haathi cheenti se bola: Tum kitni chhoti ho. Cheenti boli: Aaj bimaar hu isliye! 😂",
+"Santa: Yaar meri biwi kho gayi. Banta: Police me report karayi? Santa: Nahi, pichli baar mili thi to bohot kharcha hua tha! 😂"];
+let songs=[["Twinkle Twinkle","Twinkle twinkle little star, how I wonder what you are. Up above the world so high, like a diamond in the sky."],
+["Baba Black Sheep","Baa baa black sheep, have you any wool? Yes sir, yes sir, three bags full."],
+["Machli Jal Ki Rani","Machli jal ki rani hai, jeevan uska pani hai. Haath lagao dar jayegi, bahar nikalo mar jayegi."],
+["Aloo Kachalu","Aloo kachalu beta kaha gaye the? Bandar ki jhopdi me so rahe the."],
+["Humpty Dumpty","Humpty Dumpty sat on a wall, Humpty Dumpty had a great fall."]];
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.innerHTML=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function speak(t){try{let u=new SpeechSynthesisUtterance(t.replace(/<[^>]*>/g,''));u.lang='hi-IN';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function reply(t){add(t,'bot');speak(t)}
+function has(s,a){return a.some(w=>s.includes(w))}
+function answer(raw){
+let s=' '+raw.toLowerCase().replace(/[^a-z0-9+\-*/(). ]/g,' ').replace(/\s+/g,' ')+' ';
+if(has(s,[' pagal',' bewakoof',' gadha',' ullu',' nalayak','madharchod','betichod,'gaar,'burr''lrr','lesbo','gay','chakka','bor,' badtameez',' chup kar',' bakwas',' faltu',' ghatiya',' kamina',' harami',' kutta',' suar',' mar ja',' bhag ja',' gali',' abuse']))
+return "😠 <b>Ye apne paas hi rakho!</b><br>Rishabh ke Assistant se tameez se baat karo. Acha bolo, acha suno 😊";
+let math=raw.replace(/x/gi,'*').replace(/÷/g,'/').replace(/,/g,'');
+if(/^[0-9+\-*/(). ]+$/.test(math)&&/[+\-*/]/.test(math)){try{return "🧮 Jawab hai: <b>"+Function('return ('+math+')')()+"</b>"}catch(e){}}
+if(s.includes(' square')){let n=parseFloat(s);if(n)return n+" ka square = <b>"+(n*n)+"</b>"}
+if(has(s,[' image ',' photo banao',' tasveer',' drawing banao',' picture banao']))return "🎨 Image banana abhi nahi aata, ye <b>new update</b> me aayega! Tab tak joke ya song sunau? 😎";
+if(has(s,[' rishabh ',' rishav ']))return "👑 <b>Rishabh</b> mera malik aur creator hai! Usi ne mujhe banaya hai. Wo bohot smart aur mehnati ladka hai 😎";
+if(has(s,[' tum kon',' tu kon',' kon ho',' kaun ho',' apka naam',' tumhara naam',' tera naam',' your name']))return "🤖 Main <b>Rishabh AI Assistant</b> hu, Rishabh ne mujhe banaya hai!";
+if(has(s,[' kaha se ho',' kahan se ho',' kaha rehte',' ghar kaha']))return "🏔️ Main Rishabh ke phone se aaya hu, abhi in pahado me rehta hu! 😄";
+if(has(s,[' ki haal',' kya haal',' kaise ho',' kese ho',' kaisi ho',' how are you']))return "😊 Main badhiya hu! Tum sunao, ki haal hai tumhara?";
+if(has(s,[' hiee',' hie ',' hlo ',' hello ',' hlw ',' hi ',' hii ',' hyee',' hey ',' namaste',' namaskar',' salaam',' ram ram',' good morning',' good evening',' good night']))
+return "👋 Hiee! Main Rishabh AI Assistant hu 😎 Joke sunau, song sunau, ya maths puchoge?";
+if(has(s,[' joke',' chutkula',' hasao',' funny']))return "😂 "+jokes[Math.floor(Math.random()*jokes.length)];
+if(has(s,[' song',' gana',' gaana',' music',' sing'])){let x=songs[Math.floor(Math.random()*songs.length)];return "🎵 <b>"+x[0]+"</b><br>"+x[1]}
+if(has(s,[' bye',' alvida',' tata']))return "👋 Bye bye! Phir aana, Rishabh ko bhi hello bolna 😊";
+if(has(s,[' thank',' shukriya',' dhanyavad']))return "😊 Welcome dost! Aur kuch pucho.";
+if(has(s,[' india',' bharat',' pm ',' pradhan mantri']))return "🇮🇳 Bharat ke Pradhan Mantri <b>Narendra Modi</b> hai, aur rajdhani <b>New Delhi</b> hai.";
+if(has(s,[' capital',' rajdhani']))return "🏛️ Bharat ki rajdhani <b>New Delhi</b> hai. Bihar ki rajdhani <b>Patna</b> hai.";
+if(has(s,[' time',' samay',' baje']))return "🕐 Abhi time hai: <b>"+new Date().toLocaleTimeString('hi-IN')+"</b>";
+if(has(s,[' date',' tarikh',' aaj kya']))return "📅 Aaj hai: <b>"+new Date().toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+"</b>";
+if(has(s,[' love',' pyar',' dost',' friend']))return "❤️ Tum mere dost ho! Rishabh ke dost matlab mere bhi dost 😊";
+if(has(s,[' khana',' bhook',' khaya']))return "🍔 Mujhe khana nahi lagta, main AI hu. Tumne khaya kya?";
+if(has(s,[' game',' khel']))return "🎮 Game bhi <b>new update</b> me aayega! Abhi ek number socho 1 se 10 tak... socha? Wo 7 hai na? 😎";
+if(has(s,[' padhai',' homework',' english',' hindi',' science']))return "📚 Padhai me madad karunga! Maths ka sawal likho jaise <b>45+55</b> ya <b>12*8</b>, turant jawab dunga.";
+if(has(s,[' sher',' lion',' haathi',' elephant',' bandar',' monkey',' machli',' fish']))return "🦁 Janwar mujhe bohot pasand hai! Upar dekho, panchhi ud rahe hai 🦜";
+return "🤔 Ye wala jawab mujhe abhi nahi aata, ye <b>new update</b> me aayega! 😔<br>Tab tak ye try karo: <b>joke, song, 25*4, Rishabh kon hai</b>";
 }
-document.getElementById("box").addEventListener("keydown",e=>{if(e.key=="Enter")jawab();});
+function send(){let v=inp.value.trim();if(!v)return;add(v,'me');inp.value='';setTimeout(()=>reply(answer(v)),400)}
+function quick(v){inp.value=v;send()}
+reply("👋 Hiee! Main <b>Rishabh AI Assistant</b> hu 🏔️<br>Joke, song, maths, kuch bhi pucho!");
 </script>
+</body>
+</html>
