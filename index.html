@@ -70,7 +70,7 @@ function reply(t){add(t,'bot');speak(t)}
 function has(s,a){return a.some(w=>s.includes(w))}
 function answer(raw){
 let s=' '+raw.toLowerCase().replace(/[^a-z0-9+\-*/(). ]/g,' ').replace(/\s+/g,' ')+' ';
-if(has(s,[' pagal',' bewakoof',' gadha',' ullu',' nalayak','madharchod','betichod,'gaar,'burr''lrr','lesbo','gay','chakka','bor,' badtameez',' chup kar',' bakwas',' faltu',' ghatiya',' kamina',' harami',' kutta',' suar',' mar ja',' bhag ja',' gali',' abuse']))
+if(has(s,[' pagal',' bewakoof',' gadha',' ullu',' nalayak','madharchod','betichod,'gaar','burr','lrr','lesbo','gay','chakka','bor,' badtameez',' chup kar',' bakwas',' faltu',' ghatiya',' kamina',' harami',' kutta',' suar',' mar ja',' bhag ja',' gali',' abuse']))
 return "😠 <b>Ye apne paas hi rakho!</b><br>Rishabh ke Assistant se tameez se baat karo. Acha bolo, acha suno 😊";
 let math=raw.replace(/x/gi,'*').replace(/÷/g,'/').replace(/,/g,'');
 if(/^[0-9+\-*/(). ]+$/.test(math)&&/[+\-*/]/.test(math)){try{return "🧮 Jawab hai: <b>"+Function('return ('+math+')')()+"</b>"}catch(e){}}
