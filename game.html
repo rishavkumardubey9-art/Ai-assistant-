@@ -1,52 +1,34 @@
-import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
-import './globals.css';
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '700', '800'],
-  variable: '--font-jakarta',
-});
-
-export const metadata: Metadata = {
-  title: 'Sleep Slap — Late-Night Arcade',
-  description:
-    'Mobile-first hand-drawn ink & photo-cutout arcade game with aiming ray physics, comic starburst hits, and custom voice-line loader.',
-  openGraph: {
-    title: 'Sleep Slap — Late-Night Arcade',
-    description:
-      'Mobile-first hand-drawn ink & photo-cutout arcade game with aiming ray physics, comic starburst hits, and custom voice-line loader.',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Sleep Slap — Late-Night Arcade',
-    description:
-      'Mobile-first hand-drawn ink & photo-cutout arcade game with aiming ray physics, comic starburst hits, and custom voice-line loader.',
-  },
-};
-
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  themeColor: '#EAEAEA',
-};
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en" className={jakarta.variable}>
-      <body
-        suppressHydrationWarning
-        className="font-sans bg-[#EAEAEA] text-[#222222] antialiased overflow-hidden select-none"
-      >
-        {children}
-      </body>
-    </html>
-  );
+var bgStarted=false;
+function startBgSound(){
+if(bgStarted)return;
+bgStarted=true;
+var ctx=new (window.AudioContext||window.webkitAudioContext)();
+var notes=[523,659,784,659,440,523,659,523];
+var noteIndex=0;
+setInterval(function(){
+if(awake)return;
+var osc=ctx.createOscillator();
+var gain=ctx.createGain();
+osc.type='sine';
+osc.frequency.value=notes[noteIndex%notes.length];
+gain.gain.setValueAtTime(0.045,ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.42);
+osc.connect(gain);gain.connect(ctx.destination);
+osc.start();osc.stop(ctx.currentTime+0.45);
+noteIndex++;
+},460);
+setInterval(function(){
+if(awake)return;
+var osc=ctx.createOscillator();
+var gain=ctx.createGain();
+osc.type='sawtooth';
+osc.frequency.setValueAtTime(72,ctx.currentTime);
+osc.frequency.linearRampToValueAtTime(52,ctx.currentTime+0.75);
+gain.gain.setValueAtTime(0.0001,ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.055,ctx.currentTime+0.18);
+gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.8);
+osc.connect(gain);gain.connect(ctx.destination);
+osc.start();osc.stop(ctx.currentTime+0.85);
+},2400);
 }
+document.addEventListener('click',startBgSound);
