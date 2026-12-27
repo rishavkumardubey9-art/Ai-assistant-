@@ -25,9 +25,35 @@ h1{margin:5px;color:#1565c0}
 input{flex:1;padding:14px;border-radius:25px;border:2px solid #90caf9;font-size:16px}
 button{padding:12px 18px;border:0;border-radius:25px;background:#ff9800;color:#fff;font-weight:bold}
 .chips button{padding:8px 12px;margin:4px;background:#4caf50}
+  .fire{position:fixed;bottom:-8px;left:0;width:100%;font-size:44px;text-align:center;z-index:2;pointer-events:none;animation:firemove .5s infinite alternate}
+@keyframes firemove{from{transform:translateY(0) scale(1)}to{transform:translateY(-14px) scale(1.1)}}
+.glow{position:fixed;bottom:0;left:0;width:100%;height:180px;background:radial-gradient(ellipse at bottom,rgba(255,87,34,.75),rgba(255,152,0,.35),transparent 70%);z-index:1;pointer-events:none;animation:glowpulse 1s infinite alternate}
+@keyframes glowpulse{from{opacity:.6}to{opacity:1}}
+.spark{position:fixed;bottom:20px;font-size:20px;z-index:2;pointer-events:none;animation:sparkup 3s linear infinite}
+@keyframes sparkup{from{transform:translateY(0);opacity:1}to{transform:translateY(-320px);opacity:0}}
+.box{animation:boxfloat 3s ease-in-out infinite alternate}
+@keyframes boxfloat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+h1{animation:titleglow 1.5s infinite alternate}
+@keyframes titleglow{from{text-shadow:0 0 2px #90caf9}to{text-shadow:0 0 14px #ff9800}}
+  .volcano{position:fixed;bottom:35px;right:5px;font-size:110px;z-index:1;pointer-events:none;animation:volshake .35s infinite alternate}
+@keyframes volshake{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2deg) translateY(-5px)}}
+.lava{position:fixed;bottom:150px;right:45px;font-size:28px;z-index:2;pointer-events:none;animation:lavaup 1.8s linear infinite}
+@keyframes lavaup{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(-70px,-260px) scale(.5);opacity:0}}
+.smoke{position:fixed;bottom:165px;right:40px;font-size:36px;z-index:1;pointer-events:none;animation:smokeup 3s linear infinite}
+@keyframes smokeup{0%{transform:translateY(0) scale(.7);opacity:.9}100%{transform:translateY(-180px) scale(1.6);opacity:0}}
 </style>
 </head>
 <body>
+  <div class="glow"></div>
+<div class="fire">🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥</div>
+<div class="spark" style="left:15%">✨</div>
+<div class="spark" style="left:45%;animation-delay:-1s">✨</div>
+<div class="spark" style="left:75%;animation-delay:-2s">✨</div>
+  <div class="volcano">🌋</div>
+<div class="lava">🔥</div>
+<div class="lava" style="animation-delay:-.6s">💥</div>
+<div class="lava" style="animation-delay:-1.2s">🔥</div>
+<div class="smoke">💨</div>
 <div class="sun"></div>
 <div class="cloud" style="top:40px">☁️</div>
 <div class="cloud" style="top:110px;animation-delay:-12s">☁️</div>
@@ -45,6 +71,8 @@ button{padding:12px 18px;border:0;border-radius:25px;background:#ff9800;color:#f
 <button onclick="quick('Rishabh kon hai')">👑 Rishabh</button>
 </div>
 <div class="row">
+<button id="photoBtn">📷</button>
+<input type="file" id="photoInp" accept="image/*" style="display:none">
 <input id="inp" placeholder="Hiee, joke, 50+50, song...">
 <button id="sendBtn">Bhejo</button>
 </div>
@@ -84,6 +112,27 @@ function quick(v){inp.value=v;send();}
 send=async function(){var i=document.getElementById('inp'),v=i.value.trim();if(!v)return;add(v,'me');i.value='';add('Soch raha hu... 🤔','bot');try{var r=await fetch('https://rishabhai.rishavkumardubey9.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v})});var d=await r.json();document.getElementById('chat').lastChild.innerHTML=d.reply.replace(/\n/g,'<br>')}catch(e){document.getElementById('chat').lastChild.innerHTML=answer(v)}};
 document.getElementById('sendBtn').onclick=send;
 inp.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
+  var photoData=null,photoType=null;
+document.getElementById('photoBtn').onclick=function(){document.getElementById('photoInp').click();};
+document.getElementById('photoInp').onchange=function(e){
+var f=e.target.files[0];if(!f)return;
+var img=new Image();
+img.onload=async function(){
+var c=document.createElement('canvas'),m=800,s=Math.min(1,m/Math.max(img.width,img.height));
+c.width=img.width*s;c.height=img.height*s;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+var url=c.toDataURL('image/jpeg',0.8);
+photoData=url.split(',')[1];photoType='image/jpeg';
+add('<img src="'+url+'" style="max-width:200px;border-radius:10px">','me');
+add('Photo dekh raha hu... 👀','bot');
+try{
+var r=await fetch('https://rishabhai.rishavkumardubey9.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:inp.value.trim()||'Is photo me kya hai, Hindi me batao',image:photoData,mimeType:photoType})});
+var d=await r.json();
+chatBox.lastChild.innerHTML=(d.reply||'Photo samajh nahi aaya, phir try karo').replace(/\n/g,'<br>');
+}catch(err){chatBox.lastChild.innerHTML='Photo bhejne me dikkat aayi, phir try karo';}
+};
+img.src=URL.createObjectURL(f);
+};
 add('👋 Hiee! Main <b>Rishabh AI Assistant</b> hu 🏔️<br>Joke, song, maths kuch bhi pucho!','bot');
 </script>
 </body>
