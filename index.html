@@ -215,5 +215,45 @@ try{recog.stop();}catch(e){}
 <h2 style="text-shadow:2px 3px 3px #fff">🏰 Fort Conquer 🏰</h2>
 <div style="display:flex;justify-content:space-around">
 <div>
+  <div class="fort">🏰</div><b>Tera Fort</b><div class="hpwrap"><div id="myBar" class="hpbar" style="background:green"></div></div><b id="myHp">500 HP</b></div>
+<div><div class="fort">🏰</div><b>Enemy Fort</b><div class="hpwrap"><div id="enBar" class="hpbar" style="background:red"></div></div><b id="enHp">500 HP</b></div>
+</div>
+<div id="field"></div>
+<p id="gmsg" style="font-weight:bold;font-size:18px">Animal chuno, dono side se aayenge! ⚔️</p>
+<div id="animals" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:15px"></div>
+<button onclick="resetGame()" style="padding:12px 22px;background:#2196f3;color:#fff;border:none;border-radius:25px;font-weight:bold;margin-bottom:25px">🔄 Naya Game</button>
+</div>
+  <script>
+let myHP=500,enHP=500,busy=false;
+let pets=[["🐇",10,2,"✨"],["🦮",15,4,"💫"],["🐂",25,6,"💢"],["🦬",35,8,"💥"],["🦏",50,10,"⚡💥"],["🦣",65,13,"⚡🫯"],["🦅",80,16,"🫯⚡💥"],["🦕",100,20,"💤⚡💥💫"],["🦖",150,25,"✨⚡🫯💢💥💫"]];
+let gb=document.createElement('button');gb.innerHTML='🎮 Game';
+gb.style.cssText='padding:10px 18px;margin:5px;border:none;border-radius:25px;background:linear-gradient(#66bb6a,#2e7d32);color:#fff;font-size:17px;font-weight:bold;box-shadow:0 6px 0 #1b5e20';
+gb.onclick=function(){document.getElementById('gameBox').style.display='block'};
+let placed=false;
+document.querySelectorAll('button').forEach(function(b){if(!placed&&b.innerText.includes('Rishabh')){b.after(gb);placed=true}});
+if(!placed)document.body.appendChild(gb);
+function draw(){myHp.innerText=Math.max(myHP,0)+' HP';enHp.innerText=Math.max(enHP,0)+' HP';myBar.style.width=Math.max(myHP,0)/5+'%';enBar.style.width=Math.max(enHP,0)/5+'%'}
+function makeAnimals(){animals.innerHTML='';pets.forEach(function(p,i){let b=document.createElement('button');b.className='pet';b.innerHTML=p[0]+'<br><small>'+p[1]+' Power</small>';b.onclick=function(){attack(i,b)};animals.appendChild(b)})}
+    function attack(i,btn){
+if(busy||myHP<=0||enHP<=0)return;busy=true;
+let p=pets[i],e=pets[Math.floor(Math.random()*6)];
+field.innerHTML='<div class="fighter" id="f1" style="left:0;transform:scale(.6)">'+p[0]+'</div><div class="fighter" id="f2" style="right:0;transform:scale(.6) scaleX(-1)">'+e[0]+'</div>';
+gmsg.innerText='Dono side se aa rahe hain! ⚔️';
+setTimeout(function(){f1.style.left='38%';f1.style.transform='scale(1.25)';f2.style.right='38%';f2.style.transform='scale(1.25) scaleX(-1)'},50);
+let t=p[2];btn.disabled=true;
+let timer=setInterval(function(){t--;btn.innerHTML=p[0]+'<br><small>⏳ '+t+'s</small>';if(t<=0){clearInterval(timer);btn.disabled=false;btn.innerHTML=p[0]+'<br><small>'+p[1]+' Power</small>'}},1000);
+setTimeout(function(){
+field.innerHTML+='<div style="position:absolute;left:42%;bottom:70px;font-size:38px">'+p[3]+'</div>';
+if(p[1]>e[1]){let d=p[1]-e[1];enHP-=d;gmsg.innerText=p[0]+' jeeta! Enemy fort ko '+d+' damage 💥'}
+else if(e[1]>p[1]){let d=e[1]-p[1];myHP-=d;gmsg.innerText=e[0]+' jeeta! Tere fort ko '+d+' damage 😤'}
+else gmsg.innerText='Dono barabar! Koi nahi jeeta 🤝';
+draw();busy=false;
+if(enHP<=0)gmsg.innerText='🏆 Jeet gaya bhai! Enemy fort tut gaya!';
+if(myHP<=0)gmsg.innerText='💀 Haar gaya bhai! Naya Game dabao';
+},1000);
+}
+function resetGame(){myHP=500;enHP=500;busy=false;field.innerHTML='';gmsg.innerText='Animal chuno, dono side se aayenge! ⚔️';makeAnimals();draw()}
+makeAnimals();draw();
+</script>
 </body>
 </html>
